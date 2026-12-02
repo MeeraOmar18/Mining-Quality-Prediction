@@ -27,6 +27,6 @@ This project builds a machine learning workflow in Python to estimate **% Silica
 Install the required libraries from `requirements.txt` and run `streamlit run app.py` to launch the interactive application locally, or open the live app directly via the Streamlit link above.
 
 ## Team Members & Contributions
-- **Meera Omar** – Model development, Streamlit deployment, and GitHub repository setup.
-- **Fatma Abdulla** – Data collection, data cleaning, and exploratory data analysis/visualization.
-- **Nada Abdulla** – Problem formulation, feature engineering, and model evaluation/reporting.
+- **Meera Omar** – Data collection، Model development, Streamlit deployment, and GitHub repository setup.
+- **Fatma Abdulla** – Data cleaning, and exploratory data analysis.
+- **Nada Abdulla** – Problem formulation, feature engineering, and model evaluation.
