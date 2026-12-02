@@ -1,6 +1,7 @@
+import os
+import pickle
 import streamlit as st
 import pandas as pd
-import joblib
 
 # Page configuration
 st.set_page_config(
@@ -9,10 +10,24 @@ st.set_page_config(
     layout="wide"
 )
 
+def load_artifact(filename):
+    possible_paths = [
+        filename,
+        os.path.join("exported_artifacts", filename),
+        os.path.join("models", filename),
+        os.path.join("app", filename)
+    ]
+    for path in possible_paths:
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                return pickle.load(f)
+    st.error("Missing required file: " + filename)
+    st.stop()
+
 # Load model and feature information
-model = joblib.load("best_model.pkl")
-feature_names = joblib.load("feature_names.pkl")
-default_values = joblib.load("default_values.pkl")
+model = load_artifact("best_model.pkl")
+feature_names = load_artifact("feature_names.pkl")
+default_values = load_artifact("default_values.pkl")
 
 # Application title
 st.title("⛏️ Smart Mining Quality Prediction System")
