@@ -2,7 +2,7 @@ import os
 import pickle
 import streamlit as st
 import pandas as pd
-
+import joblib
 # Page configuration
 st.set_page_config(
     page_title="Mining Quality Prediction",
@@ -19,8 +19,11 @@ def load_artifact(filename):
     ]
     for path in possible_paths:
         if os.path.exists(path):
-            with open(path, "rb") as f:
-                return pickle.load(f)
+            try:
+                return joblib.load(path)
+            except Exception:
+                with open(path, "rb") as f:
+                    return pickle.load(f)
     st.error("Missing required file: " + filename)
     st.stop()
 
